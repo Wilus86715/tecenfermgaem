@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Checklist Cirúrgico Assistido</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <header class="hero">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <span class="prototype-badge">Protótipo</span>
+
+        <h1>Checklist Cirúrgico Assistido</h1>
+
+        <p class="hero-subtitle">
+          Segurança do Paciente + Saúde Ocupacional
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-button" data-scroll-target="checklist-area">
+            Iniciar Checklist
+          </button>
+
+          <button class="secondary-button" id="resetButton">
+            Reiniciar Protótipo
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-layout">
+
+      <section class="patient-card">
+        <div>
+          <span class="section-kicker">Paciente simulado</span>
+          <h2>Dados do atendimento</h2>
+        </div>
+
+        <div class="patient-grid">
+          <div class="info-box">
+            <span>Paciente</span>
+            <strong>Maria Teste da Silva</strong>
+          </div>
+
+          <div class="info-box">
+            <span>Nascimento</span>
+            <strong>15/03/1978</strong>
+          </div>
+
+          <div class="info-box">
+            <span>Procedimento</span>
+            <strong>Colecistectomia</strong>
+          </div>
+
+          <div class="info-box">
+            <span>ID</span>
+            <strong>48291</strong>
+          </div>
+        </div>
+
+        <p class="patient-note">
+          Estes dados são fictícios e servem apenas para visualização do protótipo.
+        </p>
+      </section>
+
+      <section class="dashboard-row">
+        <article class="status-card">
+          <span class="status-label">Progresso geral</span>
+
+          <div class="progress-wrapper">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <strong id="progressText">0%</strong>
+          </div>
+        </article>
+
+        <article class="status-card">
+          <span class="status-label">Itens concluídos</span>
+          <strong id="completedCount">0 de 15</strong>
+        </article>
+
+        <article class="status-card warning">
+          <span class="status-label">Pendências</span>
+          <strong id="pendingCount">15</strong>
+        </article>
+      </section>
+
+      <!-- INÍCIO: CHECKLIST EM PÁGINA ÚNICA -->
+      <section class="checklist-area single-page-checklist" id="checklist-area">
+
+        <div class="panel-header blue">
+          <span class="section-kicker">Segurança do Paciente</span>
+          <h2>A Barreira de Segurança</h2>
+          <p>Padronização da assistência e redução da carga cognitiva.</p>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-number">1</div>
+
+          <div class="moment-content">
+            <h3>Antes da Indução</h3>
+            <p>Confirmações iniciais antes do início do procedimento anestésico.</p>
+
+            <div class="checklist-items">
+
+              <article class="check-item" data-id="seg-01">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Identificar paciente: nome e nascimento</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+              <article class="check-item" data-id="seg-02">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Confirmar procedimento e local</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+              <article class="check-item" data-id="seg-03">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Checar alergias</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-number">2</div>
+
+          <div class="moment-content">
+            <h3>Antes da Incisão — Time-out</h3>
+            <p>Toda a equipe pausa para confirmação verbal dos dados críticos.</p>
+
+            <div class="checklist-items">
+
+              <article class="check-item" data-id="seg-04">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Toda a equipe pausa</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+              <article class="check-item" data-id="seg-05">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Confirmar cirurgia</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+              <article class="check-item" data-id="seg-06">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Confirmar paciente</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+              <article class="check-item" data-id="seg-07">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Confirmar sítio cirúrgico</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="moment-card">
+          <div class="moment-number">3</div>
+
+          <div class="moment-content">
+            <h3>Antes de Sair da Sala</h3>
+            <p>Conferências finais antes do encerramento do ato cirúrgico.</p>
+
+            <div class="checklist-items">
+
+              <article class="check-item" data-id="seg-08">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Contagem de compressas e instrumentais</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+              <article class="check-item" data-id="seg-09">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Conferir identificação das peças cirúrgicas</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+              <article class="check-item" data-id="seg-10">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Confirmar registros finais</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="support-phrase">
+          “Sua voz é a última barreira. Na dúvida, pause e questione.”
+        </blockquote>
+
+        <div class="panel-header green section-spacer">
+          <span class="section-kicker">Saúde Ocupacional</span>
+          <h2>O Escudo do Profissional</h2>
+          <p>Proteção física e bem-estar do auxiliar.</p>
+        </div>
+
+        <div class="moment-card green-card">
+          <div class="moment-number">4</div>
+
+          <div class="moment-content">
+            <h3>Ergonomia — Pausa Ativa de 30 segundos</h3>
+            <p>Prevenção de fadiga física entre as etapas do trabalho.</p>
+
+            <div class="checklist-items">
+
+              <article class="check-item" data-id="prof-01">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Coluna: base larga, joelhos flexionados e peso próximo ao corpo</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+              <article class="check-item" data-id="prof-02">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Tensão: rotação de ombros e pescoço entre cirurgias</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="moment-card green-card">
+          <div class="moment-number">5</div>
+
+          <div class="moment-content">
+            <h3>Check-list de Proteção Individual</h3>
+            <p>Checagem de barreira biológica, postura e condições de trabalho.</p>
+
+            <div class="checklist-items">
+
+              <article class="check-item" data-id="prof-03">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Verificar EPI completo antes da entrada em sala</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+              <article class="check-item" data-id="prof-04">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Ajustar postura de trabalho na mesa cirúrgica</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+              <article class="check-item" data-id="prof-05">
+                <label>
+                  <input type="checkbox" class="item-check" disabled />
+                  <span>Conferir altura correta da mesa cirúrgica</span>
+                </label>
+
+                <div class="confirmation-box">
+                  <div class="mode-actions">
+                    <button class="mini-button mode-button" data-mode="voice">🎙 Registrar por voz</button>
+                    <button class="mini-button mode-button" data-mode="text">⌨ Registrar por texto</button>
+                  </div>
+
+                  <textarea disabled placeholder="Escolha voz ou texto para habilitar o registro..."></textarea>
+
+                  <div class="item-actions">
+                    <button class="mini-button save-button" disabled>Salvar registro</button>
+                  </div>
+
+                  <span class="item-status pending">Aguardando registro</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="support-phrase green-phrase">
+          “Cuidar de você é o primeiro passo para cuidar do outro.”
+        </blockquote>
+
+        <section class="conclusion-card">
+          <span class="section-kicker">Finalização</span>
+          <h2>Concluir Checklist</h2>
+          <p>
+            Ao concluir, o sistema apresentará um resumo com tudo que foi preenchido e as pendências, caso existam.
+          </p>
+
+          <button class="primary-button" id="finishButton">
+            Concluir Checklist
+          </button>
+        </section>
+
+      </section>
+      <!-- FIM: CHECKLIST EM PÁGINA ÚNICA -->
+
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
